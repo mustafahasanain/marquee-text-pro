@@ -1,0 +1,137 @@
+/**
+ * Marquee Text Pro - Frontend Styles
+ * Version: 1.0.0
+ */
+
+/* Marquee Container */
+.mtp-marquee-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    box-sizing: border-box;
+    white-space: nowrap;
+    display: block;
+    direction: ltr !important;
+}
+
+/* Marquee Content Wrapper */
+.mtp-marquee-content {
+    display: inline-flex;
+    white-space: nowrap;
+    will-change: transform;
+    animation: mtp-scroll-left 20s linear infinite;
+    min-width: 100%;
+}
+
+/* Marquee Text Spans */
+.mtp-marquee-text {
+    display: inline-block;
+    padding-right: 2em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* Animation for Left Direction (Right to Left scrolling) */
+@keyframes mtp-scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Animation for Right Direction (Left to Right scrolling) */
+@keyframes mtp-scroll-right {
+    0% {
+        transform: translateX(-50%);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+/* Direction Classes */
+.mtp-marquee-container[data-direction="left"] .mtp-marquee-content {
+    animation-name: mtp-scroll-left;
+}
+
+.mtp-marquee-container[data-direction="right"] .mtp-marquee-content {
+    animation-name: mtp-scroll-right;
+}
+
+/* Pause on Hover */
+.mtp-marquee-container[data-pause-hover="true"]:hover .mtp-marquee-content {
+    animation-play-state: paused;
+}
+
+/* Smooth Performance */
+.mtp-marquee-container,
+.mtp-marquee-content,
+.mtp-marquee-text {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure proper rendering in different contexts */
+.mtp-marquee-container * {
+    box-sizing: border-box;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 768px) {
+    .mtp-marquee-text {
+        padding-right: 1.5em;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .mtp-marquee-text {
+        padding-right: 1.25em;
+    }
+}
+
+/* Elementor compatibility */
+.elementor-widget-shortcode .mtp-marquee-container,
+.elementor-widget-text-editor .mtp-marquee-container {
+    margin: 0;
+}
+
+/* Accessibility - Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    .mtp-marquee-content {
+        animation: none !important;
+    }
+    
+    .mtp-marquee-container {
+        overflow-x: auto;
+    }
+}
+
+/* Print styles - Show full content */
+@media print {
+    .mtp-marquee-content {
+        animation: none !important;
+    }
+    
+    .mtp-marquee-text[aria-hidden="true"] {
+        display: none;
+    }
+}
+
+/* Ensure no layout shifts */
+.mtp-marquee-container::before {
+    content: '';
+    display: block;
+    height: 0;
+}
+
+/* Loading state */
+.mtp-marquee-container.mtp-loading {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.mtp-marquee-container.mtp-loaded {
+    opacity: 1;
+}
